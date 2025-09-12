@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Info Page</title>
+    <style>
+        body {
+            background-color: #668a9f;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .navbar {
+            background-color: #333;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+        .main {
+            flex: 1;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 25%;
+            background: #2f5871;
+            padding: 20px;
+            border-right: 1px solid #33747b;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar li {
+            margin: 10px 0;
+            cursor: pointer;
+            padding: 5px;
+            transition: background 0.3s;
+        }
+
+        .sidebar li:hover {
+            background: #ddd;
+        }
+
+        .content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Services</a>
+        <a href="#">Contact</a>
+    </div>
+
+    <div class="main">
+        <div class="sidebar">
+            <h3>Languages</h3>
+            <ul>
+                <li onclick="showInfo('Java')">Java</li>
+                <li onclick="showInfo('Python')">Python</li>
+                <li onclick="showInfo('C++')">C++</li>
+                <li onclick="showInfo('JavaScript')">JavaScript</li>
+                <li onclick="showInfo('Go')">Go</li>
+            </ul>
+        </div>
+        <div class="content" id="content">
+            <h2>Language Details</h2>
+            <p>Select a language from the list to see details here.</p>
+        </div>
+    </div>
+    <div class="footer">
+        <p>Made by Devina!</p>
+    </div>
+
+    <script>
+        function showInfo(language) {
+            const content = document.getElementById("content");
+
+            const details = {
+                "Java": "<h2>Java</h2><p>Java is a high-level, class-based, object-oriented programming language designed to have as few implementation dependencies as possible. Widely used in enterprise, Android, and backend systems.</p>",
+                "Python": "<h2>Python</h2><p>Python is an interpreted, high-level, general-purpose language. Its simple syntax and vast ecosystem make it popular in data science, web development, AI, and automation.</p>",
+                "C++": "<h2>C++</h2><p>C++ is a powerful, high-performance language often used in system programming, game development, and applications requiring high-speed computation.</p>",
+                "JavaScript": "<h2>JavaScript</h2><p>JavaScript is the language of the web. It powers interactivity in web pages and is widely used with frameworks like React, Angular, and Node.js.</p>",
+                "Go": "<h2>Go</h2><p>Go (Golang) is an open-source language developed at Google, known for its simplicity, concurrency support, and efficiency in building scalable applications.</p>"
+            };
+
+            content.innerHTML = details[language] || "<h2>Details</h2><p>No information available.</p>";
+        }
+    </script>
+</body>
+
+</html>
